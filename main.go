@@ -55,7 +55,10 @@ func run() error {
 
 	// Convert image
 	greyImg := greyscale(inputImg)
-	threshold := meanThreshold(greyImg)
+	threshold, err := meanThreshold(greyImg)
+	if err != nil {
+		return fmt.Errorf("calculating threshold: %w", err)
+	}
 	outputImg := thresholdDither(greyImg, threshold)
 
 	outputPath := fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
