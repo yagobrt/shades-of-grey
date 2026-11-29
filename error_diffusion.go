@@ -2,6 +2,8 @@ package main
 
 import (
 	"image"
+
+	"github.con/yagobrt/shades-of-grey/internal/imageutil"
 )
 
 func floydSteinberg(img *image.Gray) *image.Gray {
@@ -11,7 +13,7 @@ func floydSteinberg(img *image.Gray) *image.Gray {
 	// Get error of applying threshold of 128
 	// Distribute error to neighbors (if they exist)
 
-	copyImg := duplicateImg(img)
+	copyImg := imageutil.DuplicateImg(img)
 	bounds := copyImg.Bounds()
 	bwImg := image.NewGray(bounds)
 	const th uint8 = 128
@@ -71,18 +73,4 @@ func clampError(color uint8, colorErr int) uint8 {
 	}
 
 	return uint8(newColor)
-}
-
-// Return a new image with the same content as the original.
-func duplicateImg(original *image.Gray) *image.Gray {
-	bounds := original.Bounds()
-	newImg := image.NewGray(bounds)
-	width := bounds.Dx()
-
-	for y := 0; y < bounds.Dy(); y++ {
-		srcStart := y * original.Stride
-		dstStart := y * newImg.Stride
-		copy(newImg.Pix[dstStart:dstStart+width], original.Pix[srcStart:srcStart+width])
-	}
-	return newImg
 }
