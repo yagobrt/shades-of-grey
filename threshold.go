@@ -8,8 +8,8 @@ import (
 
 // Threshold dithering
 
-var BLACK = color.Gray{0}
-var WHITE = color.Gray{255}
+var black = color.Gray{0}
+var white = color.Gray{255}
 
 var errEmptyImage = errors.New("image is empty")
 
@@ -22,9 +22,9 @@ func thresholdDither(img *image.Gray, threshold uint8) *image.Gray {
 		for x := bounds.Min.X; x < bounds.Max.X; x++ {
 			pixel := img.GrayAt(x, y)
 			if pixel.Y > threshold {
-				bwImg.SetGray(x, y, WHITE)
+				bwImg.SetGray(x, y, white)
 			} else {
-				bwImg.SetGray(x, y, BLACK)
+				bwImg.SetGray(x, y, black)
 			}
 		}
 	}

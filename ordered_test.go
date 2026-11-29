@@ -7,14 +7,6 @@ import (
 	"testing"
 )
 
-// Test	What to verify
-// Empty image	Returns an empty image with the same bounds
-// Non-zero bounds	Preserves bounds and applies the pattern correctly
-// Uniform black	Produces entirely black output
-// Uniform white	Produces entirely white output
-// Uniform gray (128)	Produces a repeating Bayer pattern
-// Original unchanged	The input image isn't modified
-
 func TestOrderedDither(t *testing.T) {
 	cases := []struct {
 		name     string

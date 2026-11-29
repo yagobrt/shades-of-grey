@@ -4,6 +4,13 @@ import "image"
 
 // Ordered Dithering (Bayer)
 
+var bayerMatrix = [4][4]uint8{
+	{0, 8, 2, 10},
+	{12, 4, 14, 6},
+	{3, 11, 1, 9},
+	{15, 7, 13, 5},
+}
+
 func orderedDither(img *image.Gray) *image.Gray {
 	bounds := img.Bounds()
 	bwImg := image.NewGray(bounds)
@@ -27,17 +34,10 @@ func orderedDither(img *image.Gray) *image.Gray {
 // Returns a threshold value based on a bayer matrix
 // T(x,y) = (B[x mod 4,y mod 4] + 0.5) * 16
 func matrixThreshold(x, y int, rect image.Rectangle) uint8 {
-	bayerMatrix := [][]uint8{
-		{0, 8, 2, 10},
-		{12, 4, 14, 6},
-		{3, 11, 1, 9},
-		{15, 7, 13, 5},
-	}
-
-	img_x := x - rect.Bounds().Min.X
-	id_x := img_x % 4
-	img_y := y - rect.Bounds().Min.Y
-	id_y := img_y % 4
-	base := bayerMatrix[id_y][id_x]
+	imgX := x - rect.Min.X
+	idX := imgX % 4
+	imgY := y - rect.Min.Y
+	idY := imgY % 4
+	base := bayerMatrix[idY][idX]
 	return base*16 + 8
 }
