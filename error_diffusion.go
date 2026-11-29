@@ -14,7 +14,7 @@ func floydSteinberg(img *image.Gray) *image.Gray {
 	copyImg := duplicateImg(img)
 	bounds := copyImg.Bounds()
 	bwImg := image.NewGray(bounds)
-	var th uint8 = 128
+	const th uint8 = 128
 	var colorErr int
 
 	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {

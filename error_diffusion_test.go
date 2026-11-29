@@ -103,13 +103,11 @@ func TestDuplicateImg(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			input := image.NewGray(c.bounds)
-			originalBackup := image.NewGray(c.bounds)
 
 			i := 0
 			for y := c.bounds.Min.Y; y < c.bounds.Max.Y; y++ {
 				for x := c.bounds.Min.X; x < c.bounds.Max.X; x++ {
 					input.SetGray(x, y, color.Gray{Y: c.pixels[i]})
-					originalBackup.SetGray(x, y, color.Gray{Y: c.pixels[i]})
 					i++
 				}
 			}
@@ -124,7 +122,7 @@ func TestDuplicateImg(t *testing.T) {
 			for y := c.bounds.Min.Y; y < c.bounds.Max.Y; y++ {
 				for x := c.bounds.Min.X; x < c.bounds.Max.X; x++ {
 					outPx := actual.GrayAt(x, y).Y
-					origPx := originalBackup.GrayAt(x, y).Y
+					origPx := input.GrayAt(x, y).Y
 
 					if origPx != c.pixels[i] {
 						t.Errorf("pixel in input (%d, %d): expected %d, got %d", x, y, c.pixels[i], origPx)
@@ -147,7 +145,7 @@ func TestDuplicateImg(t *testing.T) {
 
 	duplicate := duplicateImg(subImage)
 
-	for y := 0; y < 2; y++ {
+	for y := range 2 {
 		for x := 1; x < 3; x++ {
 			if got, want := duplicate.GrayAt(x, y).Y, subImage.GrayAt(x, y).Y; got != want {
 				t.Errorf("pixel (%d, %d): expected %d, got %d", x, y, want, got)
