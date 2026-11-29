@@ -60,7 +60,7 @@ func run() error {
 	// 	return fmt.Errorf("calculating threshold: %w", err)
 	// }
 	// outputImg := thresholdDither(greyImg, threshold)
-	outputImg := orderedDither(greyImg)
+	outputImg := floydSteinberg(greyImg)
 
 	outputPath := fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
 	if len(os.Args) > 2 {
