@@ -21,7 +21,6 @@ func floydSteinberg(img *image.Gray) *image.Gray {
 		for x := bounds.Min.X; x < bounds.Max.X; x++ {
 			pixel := copyImg.GrayAt(x, y)
 
-			neighbors, w := getNeighbors(x, y, bounds)
 			if pixel.Y > th {
 				bwImg.SetGray(x, y, white)
 				colorErr = int(pixel.Y) - int(white.Y)
@@ -30,10 +29,31 @@ func floydSteinberg(img *image.Gray) *image.Gray {
 				colorErr = int(pixel.Y) - int(black.Y)
 			}
 
-			for idx, p := range neighbors {
-				pixel := copyImg.GrayAt(p.X, p.Y)
-				pixel.Y = clampError(pixel.Y, colorErr*w[idx]/16)
-				copyImg.SetGray(p.X, p.Y, pixel)
+			if x+1 < bounds.Max.X {
+				pixel := copyImg.GrayAt(x+1, y)
+				pixel.Y = clampError(pixel.Y, colorErr*7/16)
+				copyImg.SetGray(x+1, y, pixel)
+			}
+			// Next row
+			if y+1 < bounds.Max.Y {
+				// Below
+				pixel := copyImg.GrayAt(x, y+1)
+				pixel.Y = clampError(pixel.Y, colorErr*5/16)
+				copyImg.SetGray(x, y+1, pixel)
+
+				// To the left
+				if bounds.Min.X <= x-1 {
+					pixel := copyImg.GrayAt(x-1, y+1)
+					pixel.Y = clampError(pixel.Y, colorErr*3/16)
+					copyImg.SetGray(x-1, y+1, pixel)
+				}
+
+				// To the right
+				if x+1 < bounds.Max.X {
+					pixel := copyImg.GrayAt(x+1, y+1)
+					pixel.Y = clampError(pixel.Y, colorErr*1/16)
+					copyImg.SetGray(x+1, y+1, pixel)
+				}
 			}
 		}
 	}
@@ -51,35 +71,6 @@ func clampError(color uint8, colorErr int) uint8 {
 	}
 
 	return uint8(newColor)
-}
-
-func getNeighbors(x, y int, rect image.Rectangle) ([]image.Point, []int) {
-	possible := []image.Point{
-		{X: x + 1, Y: y + 0}, // To the right
-		{X: x - 1, Y: y + 1}, // left, next row
-		{X: x + 0, Y: y + 1}, // bellow, next row
-		{X: x + 1, Y: y + 1}, // right, next row
-	}
-
-	possibleWeights := []int{
-		7, // To the right
-		3, // left, next row
-		5, // bellow, next row
-		1, // right, next row
-	}
-
-	neighbors := []image.Point{}
-	weights := []int{}
-
-	for idx, p := range possible {
-		if rect.Min.X <= p.X && p.X < rect.Max.X &&
-			rect.Min.Y <= p.Y && p.Y < rect.Max.Y {
-			neighbors = append(neighbors, p)
-			weights = append(weights, possibleWeights[idx])
-		}
-	}
-
-	return neighbors, weights
 }
 
 // Return a new image with the same content as the original.

@@ -6,14 +6,6 @@ import (
 	"testing"
 )
 
-// Test case	Expected behavior
-// Empty image	Returns empty image with same bounds
-// All black	Output remains black
-// All white	Output remains white
-// Uniform gray	Produces a mixture of black and white
-// Non-zero bounds	Preserves coordinates and produces correct output
-// Original unchanged	Input remains identical after processing
-
 func TestFloydSteinbergDiffusesError(t *testing.T) {
 	cases := []struct {
 		name     string
@@ -151,5 +143,12 @@ func TestDuplicateImg(t *testing.T) {
 				t.Errorf("pixel (%d, %d): expected %d, got %d", x, y, want, got)
 			}
 		}
+	}
+}
+func BenchmarkFloydSteinberg(b *testing.B) {
+	img := image.NewGray(image.Rect(0, 0, 1920, 1080))
+
+	for b.Loop() {
+		floydSteinberg(img)
 	}
 }
