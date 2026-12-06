@@ -1,4 +1,4 @@
-package main
+package algorithms
 
 import (
 	"errors"
@@ -46,7 +46,7 @@ func TestThresholdDither(t *testing.T) {
 				}
 			}
 
-			actual := thresholdDither(input, 128)
+			actual := ThresholdDither(input, 128)
 
 			if actual.Bounds() != c.bounds {
 				t.Fatalf("expected bounds %v, got %v", c.bounds, actual.Bounds())
@@ -80,7 +80,7 @@ func TestMeanThreshold(t *testing.T) {
 			bounds:      image.Rect(0, 0, 0, 0),
 			pixels:      []uint8{},
 			expectedTh:  0,
-			expectedErr: errEmptyImage,
+			expectedErr: ErrEmptyImage,
 		},
 		{
 			name:        "non-zero bounds",
@@ -110,7 +110,7 @@ func TestMeanThreshold(t *testing.T) {
 				}
 			}
 
-			actual, err := meanThreshold(input)
+			actual, err := MeanThreshold(input)
 
 			if actual != c.expectedTh {
 				t.Fatalf("expected threshold %v, got %v", c.expectedTh, actual)

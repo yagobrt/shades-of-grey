@@ -1,4 +1,4 @@
-package main
+package algorithms
 
 import "image"
 
@@ -11,7 +11,7 @@ var bayerMatrix = [4][4]uint8{
 	{15, 7, 13, 5},
 }
 
-func orderedDither(img *image.Gray) *image.Gray {
+func OrderedDither(img *image.Gray) *image.Gray {
 	bounds := img.Bounds()
 	bwImg := image.NewGray(bounds)
 

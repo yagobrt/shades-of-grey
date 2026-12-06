@@ -1,11 +1,11 @@
-package main
+package algorithms
 
 import (
 	"image"
 	"image/color"
 )
 
-func greyscale(img image.Image) *image.Gray {
+func Greyscale(img image.Image) *image.Gray {
 	greyImg := image.NewGray(img.Bounds())
 	bounds := img.Bounds()
 

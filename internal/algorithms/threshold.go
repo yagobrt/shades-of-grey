@@ -1,4 +1,4 @@
-package main
+package algorithms
 
 import (
 	"errors"
@@ -11,10 +11,10 @@ import (
 var black = color.Gray{0}
 var white = color.Gray{255}
 
-var errEmptyImage = errors.New("image is empty")
+var ErrEmptyImage = errors.New("image is empty")
 
 // Turn white every pixel with brightness above the threshold, turn black the rest
-func thresholdDither(img *image.Gray, threshold uint8) *image.Gray {
+func ThresholdDither(img *image.Gray, threshold uint8) *image.Gray {
 	bwImg := image.NewGray(img.Bounds())
 	bounds := img.Bounds()
 
@@ -32,12 +32,12 @@ func thresholdDither(img *image.Gray, threshold uint8) *image.Gray {
 }
 
 // Calculate the threshold for the image based on the average brightness
-func meanThreshold(img *image.Gray) (uint8, error) {
+func MeanThreshold(img *image.Gray) (uint8, error) {
 	bounds := img.Bounds()
 	sum := 0
 
 	if bounds.Dx() == 0 || bounds.Dy() == 0 {
-		return 0, errEmptyImage
+		return 0, ErrEmptyImage
 	}
 
 	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {

@@ -8,6 +8,8 @@ import (
 
 	_ "image/jpeg"
 	"image/png"
+
+	"github.con/yagobrt/shades-of-grey/internal/algorithms"
 )
 
 // Return the contents of the file in imagePath
@@ -54,13 +56,13 @@ func run() error {
 	}
 
 	// Convert image
-	greyImg := greyscale(inputImg)
+	greyImg := algorithms.Greyscale(inputImg)
 	// threshold, err := meanThreshold(greyImg)
 	// if err != nil {
 	// 	return fmt.Errorf("calculating threshold: %w", err)
 	// }
 	// outputImg := thresholdDither(greyImg, threshold)
-	outputImg := floydSteinberg(greyImg)
+	outputImg := algorithms.FloydSteinberg(greyImg)
 
 	outputPath := fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
 	if len(os.Args) > 2 {

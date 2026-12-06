@@ -1,4 +1,4 @@
-package main
+package algorithms
 
 import (
 	"image"
@@ -6,7 +6,7 @@ import (
 	"github.con/yagobrt/shades-of-grey/internal/imageutil"
 )
 
-func floydSteinberg(img *image.Gray) *image.Gray {
+func FloydSteinberg(img *image.Gray) *image.Gray {
 	// Copy original image
 
 	// For each pixel:
