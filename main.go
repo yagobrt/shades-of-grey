@@ -9,7 +9,7 @@ import (
 	_ "image/jpeg"
 	"image/png"
 
-	"github.con/yagobrt/shades-of-grey/internal/algorithms"
+	"github.com/yagobrt/shades-of-grey/internal/algorithms"
 )
 
 // Return the contents of the file in imagePath

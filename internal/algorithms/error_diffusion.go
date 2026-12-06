@@ -3,7 +3,7 @@ package algorithms
 import (
 	"image"
 
-	"github.con/yagobrt/shades-of-grey/internal/imageutil"
+	"github.com/yagobrt/shades-of-grey/internal/imageutil"
 )
 
 func FloydSteinberg(img *image.Gray) *image.Gray {
