@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"image"
 	"os"
@@ -45,32 +46,50 @@ func savePNG(imagePath string, img image.Image) error {
 
 func run() error {
 	if len(os.Args) == 1 {
-		return fmt.Errorf("usage: %s <filename> [output]", os.Args[0])
+		return fmt.Errorf("usage: %s -input <filename> [-algorithm <algorithm>] [-output <output>]", os.Args[0])
 	}
 
+	inputPath := flag.String("input", "", "input image to transform")
+	outputPath := flag.String("output", "", "name for the output image (optional)")
+	algorithmFlag := flag.String("algorithm", "floyd-steinberg", "algorithm to use")
+
+	algorithmList := map[string]algorithms.DitherAlgorithm{
+		// "threshold": {
+		// 	Name:        "threshold dithering",
+		// 	Descritpion: "threshold dithering",
+		// 	Callback:    algorithms.ThresholdDither,
+		// },
+		"ordered": {
+			Name:        "ordered dithering",
+			Descritpion: "Dither the image producing a cross-hatched pattern",
+			Callback:    algorithms.OrderedDither,
+		},
+		"floyd-steinberg": {
+			Name:        "floyd-steinberg dithering",
+			Descritpion: "Dither the image using error diffusion",
+			Callback:    algorithms.FloydSteinberg,
+		},
+	}
+
+	flag.Parse()
+
 	// Read input image
-	inputPath := os.Args[1]
-	inputImg, err := readImage(inputPath)
+	inputImg, err := readImage(*inputPath)
 	if err != nil {
 		return err
 	}
 
 	// Convert image
 	greyImg := algorithms.Greyscale(inputImg)
-	// threshold, err := meanThreshold(greyImg)
-	// if err != nil {
-	// 	return fmt.Errorf("calculating threshold: %w", err)
-	// }
-	// outputImg := thresholdDither(greyImg, threshold)
-	outputImg := algorithms.FloydSteinberg(greyImg)
 
-	outputPath := fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
-	if len(os.Args) > 2 {
-		outputPath = os.Args[2]
+	outputImg := algorithmList[*algorithmFlag].Callback(greyImg)
+
+	if *outputPath == "" {
+		*outputPath = fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
 	}
 
 	// Reencode image as png
-	err = savePNG(outputPath, outputImg)
+	err = savePNG(*outputPath, outputImg)
 
 	return err
 
