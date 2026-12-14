@@ -13,7 +13,7 @@ type DitherAlgorithm struct {
 	Callback    func(*image.Gray) *image.Gray
 }
 
-var ErrUnkownAlgorithm = errors.New("unknown algorithm")
+var ErrUnknownAlgorithm = errors.New("unknown algorithm")
 
 var algorithmList = map[string]DitherAlgorithm{
 	// "threshold": {
@@ -35,7 +35,7 @@ var algorithmList = map[string]DitherAlgorithm{
 func getAlgorithm(name string) (DitherAlgorithm, error) {
 	algorithm, ok := algorithmList[name]
 	if !ok {
-		return DitherAlgorithm{}, ErrUnkownAlgorithm
+		return DitherAlgorithm{}, ErrUnknownAlgorithm
 	}
 
 	return algorithm, nil

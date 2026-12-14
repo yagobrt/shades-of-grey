@@ -18,7 +18,7 @@ func TestAlgorithmPicker(t *testing.T) {
 			name:         "empty string",
 			input:        "",
 			expectedAlgo: DitherAlgorithm{},
-			expectedErr:  ErrUnkownAlgorithm,
+			expectedErr:  ErrUnknownAlgorithm,
 		},
 		{
 			name:  "ordered dithering",
@@ -44,7 +44,7 @@ func TestAlgorithmPicker(t *testing.T) {
 			name:         "random string",
 			input:        "fksajfkjsalf",
 			expectedAlgo: DitherAlgorithm{},
-			expectedErr:  ErrUnkownAlgorithm,
+			expectedErr:  ErrUnknownAlgorithm,
 		},
 	}
 
