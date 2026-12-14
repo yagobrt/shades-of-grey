@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"image"
@@ -45,44 +46,35 @@ func savePNG(imagePath string, img image.Image) error {
 }
 
 func run() error {
-	if len(os.Args) == 1 {
-		return fmt.Errorf("usage: %s -input <filename> [-algorithm <algorithm>] [-output <output>]", os.Args[0])
-	}
 
-	inputPath := flag.String("input", "", "input image to transform")
+	inputPath := flag.String("input", "", "input image to transform (mandatory)")
 	outputPath := flag.String("output", "", "name for the output image (optional)")
 	algorithmFlag := flag.String("algorithm", "floyd-steinberg", "algorithm to use")
 
-	algorithmList := map[string]algorithms.DitherAlgorithm{
-		// "threshold": {
-		// 	Name:        "threshold dithering",
-		// 	Descritpion: "threshold dithering",
-		// 	Callback:    algorithms.ThresholdDither,
-		// },
-		"ordered": {
-			Name:        "ordered dithering",
-			Descritpion: "Dither the image producing a cross-hatched pattern",
-			Callback:    algorithms.OrderedDither,
-		},
-		"floyd-steinberg": {
-			Name:        "floyd-steinberg dithering",
-			Descritpion: "Dither the image using error diffusion",
-			Callback:    algorithms.FloydSteinberg,
-		},
+	if len(os.Args) == 1 {
+		return flag.ErrHelp
 	}
 
 	flag.Parse()
 
 	// Read input image
+	if *inputPath == "" {
+		return flag.ErrHelp
+	}
 	inputImg, err := readImage(*inputPath)
+	if err != nil {
+		return err
+	}
+
+	// Select algorithm
+	algrithm, err := getAlgorithm(*algorithmFlag)
 	if err != nil {
 		return err
 	}
 
 	// Convert image
 	greyImg := algorithms.Greyscale(inputImg)
-
-	outputImg := algorithmList[*algorithmFlag].Callback(greyImg)
+	outputImg := algrithm.Callback(greyImg)
 
 	if *outputPath == "" {
 		*outputPath = fmt.Sprintf("%v-output.png", time.Now().Format("2006-01-02-150405"))
@@ -97,6 +89,10 @@ func run() error {
 
 func main() {
 	if err := run(); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			flag.Usage()
+			os.Exit(1)
+		}
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
